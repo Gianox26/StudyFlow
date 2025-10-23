@@ -1,0 +1,117 @@
+D:\STUDYFLOW\
+│
+├── 📁 frontend/                              # TU PROYECTO ACTUAL
+│   │
+│   ├── 📁 assets/
+│   │   ├── 📁 icons/
+│   │   │   ├── favicon.ico
+│   │   │   └── logo.svg
+│   │   ├── 📁 images/
+│   │   │   └── placeholder.png
+│   │   └── 📁 sounds/
+│   │       └── notification.mp3
+│   │
+│   ├── 📁 css/
+│   │   ├── main.css
+│   │   ├── 📁 components/
+│   │   │   ├── buttons.css
+│   │   │   ├── cards.css
+│   │   │   ├── forms.css
+│   │   │   ├── modals.css
+│   │   │   └── navigation.css
+│   │   └── 📁 modules/
+│   │       ├── courses.css
+│   │       ├── dashboard.css
+│   │       ├── pomodoro.css
+│   │       ├── stats.css
+│   │       ├── tasks.css
+│   │       ├── auth.css     
+│   │       
+│   │
+│   ├── 📁 js/
+│   │   ├── app.js                
+│   │   │
+│   │   ├── 📁 core/
+│   │   │   ├── events.js        
+│   │   │   ├── api.js          
+│   │   │   ├── router.js        
+│   │   │   ├── storage.js        
+│   │   │   └── utils.js         
+│   │   │
+│   │   ├── 📁 components/
+│   │   │   ├── dropdown.js        ✅ SIN CAMBIOS
+│   │   │   ├── modal.js           ✅ SIN CAMBIOS
+│   │   │   ├── notification.js    ✅ SIN CAMBIOS
+│   │   │   └── toast.js           ✅ SIN CAMBIOS
+│   │   │
+│   │   ├── 📁 data/
+│   │   │   ├── config.js          
+│   │   │   └── sample-data.js     ✅ SIN CAMBIOS (backup)
+│   │   │
+│   │   └── 📁 modules/
+│   │       ├── calendar.js        ✅ SIN CAMBIOS
+│   │       ├── courses.js        
+│   │       ├── dashboard.js      
+│   │       ├── pomodoro.js       
+│   │       ├── settings.js        
+│   │       ├── statistics.js   
+│   │       ├── tasks.js       
+│   │       ├── auth.js           
+│   │
+│   ├── 📁 pages/
+│   │   ├── dashboard.html         ✅ SIN CAMBIOS
+│   │   ├── pomodoro.html          ✅ SIN CAMBIOS
+│   │   ├── statistics.html        ✅ SIN CAMBIOS
+│   │   ├── tasks.html             ✅ SIN CAMBIOS
+│   │   ├── courses.html           no ha pero debería 
+│   │   ├── login.html             
+│   │   ├── register.html          
+│   │
+│   └── index.html                
+│
+│
+├── 📁 backend/                               ✨ TODO NUEVO
+│   │
+│   ├── 📁 config/
+│   │   └── database.js            # Conexión MySQL
+│   │
+│   ├── 📁 controllers/            # Lógica de negocio
+│   │   ├── authController.js      # Login/Register/Logout
+│   │   ├── taskController.js      # CRUD tareas
+│   │   ├── courseController.js    # CRUD cursos
+│   │   ├── scheduleController.js  # Horario semanal
+│   │   ├── pomodoroController.js  # Sesiones pomodoro
+│   │   └── statsController.js     # Estadísticas
+│   │
+│   ├── 📁 models/                 # Interacción con BD
+│   │   ├── User.js
+│   │   ├── Task.js
+│   │   ├── Course.js
+│   │   ├── Schedule.js
+│   │   └── PomodoroSession.js
+│   │
+│   ├── 📁 routes/                 # Endpoints API
+│   │   ├── auth.routes.js         # POST /api/auth/login, /register, /logout
+│   │   ├── tasks.routes.js        # GET/POST/PUT/DELETE /api/tasks
+│   │   ├── courses.routes.js      # GET/POST/PUT/DELETE /api/courses
+│   │   ├── schedule.routes.js     # GET/POST/PUT/DELETE /api/schedule
+│   │   ├── pomodoro.routes.js     # GET/POST /api/pomodoro
+│   │   └── stats.routes.js        # GET /api/stats, /export
+│   │
+│   ├── 📁 middleware/
+│   │   ├── auth.middleware.js     # Verificar si está logueado
+│   │
+│   ├── 📁 utils/
+│   │   └── password.js            # Hash/compare contraseñas
+│   │
+│   ├── 📁 database/
+│   │   └── schema.sql             # Estructura de BD
+│   │
+│   ├── server.js                 
+│   ├── .env 
+│   ├── package.json
+│   └── package-lock.json
+│
+│
+├
+└── estructuraDeDirectorios.txt   

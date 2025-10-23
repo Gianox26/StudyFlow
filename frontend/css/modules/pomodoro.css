@@ -1,0 +1,291 @@
+/**
+ * STUDYFLOW - POMODORO MODULE STYLES
+ * css/modules/pomodoro.css
+ */
+
+/* ============================================
+   POMODORO VIEW LAYOUT
+   ============================================ */
+.pomodoro-view {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   MODE SELECTOR
+   ============================================ */
+.mode-selector {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-bottom: var(--spacing-2xl);
+  flex-wrap: wrap;
+}
+
+/* Estilos ya definidos en buttons.css */
+
+/* ============================================
+   TIMER DISPLAY
+   ============================================ */
+.timer-display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--spacing-2xl) 0;
+}
+
+.timer-circle {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.timer-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 8;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+  filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.timer-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.timer-time {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.timer-label {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  margin-top: var(--spacing-md);
+  font-weight: 500;
+}
+
+/* ============================================
+   TIMER CONTROLS
+   ============================================ */
+.timer-controls {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  margin-bottom: var(--spacing-2xl);
+  flex-wrap: wrap;
+}
+
+/* Estilos de botones ya definidos en buttons.css */
+
+/* ============================================
+   POMODORO STATS
+   ============================================ */
+.pomodoro-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--spacing-xl);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.pomo-stat {
+  text-align: center;
+}
+
+.pomo-stat-label {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-xs);
+}
+
+.pomo-stat-value {
+  display: block;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ============================================
+   POMODORO SETTINGS CARD
+   ============================================ */
+.pomodoro-settings-card h3 {
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-lg);
+}
+
+.pomodoro-settings-card .checkbox-label {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pomodoro-settings-card .checkbox-label:last-child {
+  border-bottom: none;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px var(--primary-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px var(--primary-glow));
+  }
+}
+
+.timer-progress.running {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Animación cuando está corriendo */
+.pomodoro-card.running .timer-time {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ============================================
+   ESTADOS DEL TIMER
+   ============================================ */
+/* Modo trabajo */
+.pomodoro-card[data-mode="work"] .timer-progress {
+  stroke: var(--primary);
+}
+
+.pomodoro-card[data-mode="work"] .timer-time {
+  color: var(--primary);
+}
+
+/* Modo descanso corto */
+.pomodoro-card[data-mode="short"] .timer-progress {
+  stroke: var(--success);
+}
+
+.pomodoro-card[data-mode="short"] .timer-time {
+  color: var(--success);
+}
+
+/* Modo descanso largo */
+.pomodoro-card[data-mode="long"] .timer-progress {
+  stroke: var(--info);
+}
+
+.pomodoro-card[data-mode="long"] .timer-time {
+  color: var(--info);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .pomodoro-view {
+    max-width: 100%;
+  }
+
+  .timer-circle {
+    width: 250px;
+    height: 250px;
+  }
+
+  .timer-svg {
+    width: 250px;
+    height: 250px;
+  }
+
+  .timer-time {
+    font-size: 3rem;
+  }
+
+  .timer-label {
+    font-size: var(--text-base);
+  }
+
+  .timer-controls {
+    gap: var(--spacing-md);
+  }
+
+  .mode-selector {
+    gap: var(--spacing-sm);
+  }
+
+  .pomodoro-stats {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .timer-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .timer-svg {
+    width: 220px;
+    height: 220px;
+  }
+
+  .timer-time {
+    font-size: 2.5rem;
+  }
+
+  .timer-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .timer-controls button {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .timer-progress,
+  .timer-time,
+  .pomodoro-card.running .timer-time {
+    animation: none;
+    transition: none;
+  }
+}

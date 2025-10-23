@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrarse - StudyFlow</title>
+  
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/modules/auth.css">
+</head>
+<body class="auth-page">
+  
+  <div class="auth-container">
+    
+    <!-- Lado izquierdo - Branding -->
+    <div class="auth-brand">
+      <div class="auth-brand-content">
+        <div class="auth-logo">
+          <span class="auth-logo-icon">📚</span>
+          <span class="auth-logo-text">StudyFlow</span>
+        </div>
+        <h1 class="auth-brand-title">Únete a StudyFlow</h1>
+        <p class="auth-brand-description">
+          Crea tu cuenta y comienza a organizar tu vida universitaria de manera efectiva.
+        </p>
+        <ul class="auth-features">
+          <li><span>✓</span> Registro gratuito y rápido</li>
+          <li><span>✓</span> Sincronización en la nube</li>
+          <li><span>✓</span> Estadísticas detalladas</li>
+          <li><span>✓</span> Multiplataforma</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Lado derecho - Formulario -->
+    <div class="auth-form-container">
+      <div class="auth-form-wrapper">
+        
+        <div class="auth-header">
+          <h2>Crear Cuenta</h2>
+          <p>Completa el formulario para registrarte</p>
+        </div>
+        
+        <!-- Mensaje de error -->
+        <div id="errorMessage" class="auth-error" style="display: none;"></div>
+        
+        <!-- Formulario de Registro -->
+        <form id="registerForm" class="auth-form">
+          
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label required" for="fullName">Nombre Completo</label>
+              <input 
+                type="text" 
+                id="fullName" 
+                class="form-input" 
+                placeholder="Ej: Juan Pérez"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="username">Usuario</label>
+              <input 
+                type="text" 
+                id="username" 
+                class="form-input" 
+                placeholder="Ej: juanp"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label required" for="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              class="form-input" 
+              placeholder="tu@email.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label required" for="password">Contraseña</label>
+              <input 
+                type="password" 
+                id="password" 
+                class="form-input" 
+                placeholder="Mínimo 6 caracteres"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="confirmPassword">Confirmar Contraseña</label>
+              <input 
+                type="password" 
+                id="confirmPassword" 
+                class="form-input" 
+                placeholder="Repite tu contraseña"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+          </div>
+          
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="university">Universidad</label>
+              <input 
+                type="text" 
+                id="university" 
+                class="form-input" 
+                placeholder="Ej: Universidad Nacional"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="semester">Semestre</label>
+              <select id="semester" class="form-select">
+                <option value="1">1er Semestre</option>
+                <option value="2">2do Semestre</option>
+                <option value="3">3er Semestre</option>
+                <option value="4">4to Semestre</option>
+                <option value="5" selected>5to Semestre</option>
+                <option value="6">6to Semestre</option>
+                <option value="7">7mo Semestre</option>
+                <option value="8">8vo Semestre</option>
+                <option value="9">9no Semestre</option>
+                <option value="10">10mo Semestre</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms" required>
+              <span>Acepto los términos y condiciones</span>
+            </label>
+          </div>
+          
+          <button type="submit" id="submitBtn" class="btn-auth-primary">
+            Crear Cuenta
+          </button>
+          
+        </form>
+        
+        <!-- Link a login -->
+        <div class="auth-footer">
+          <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+  
+  <!-- JavaScript -->
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/core/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  
+  <script>
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Si ya está autenticado, redirigir a dashboard
+      await Auth.redirectIfAuthenticated();
+      
+      // Inicializar formulario
+      Auth.initRegisterForm();
+    });
+  </script>
+  
+</body>
+</html>

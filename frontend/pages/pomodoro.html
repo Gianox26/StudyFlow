@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer - StudyFlow</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/modules/pomodoro.css">
+</head>
+<body>
+  
+  <div class="standalone-page">
+    
+    <!-- Header -->
+    <header class="page-header">
+      <a href="../index.html" class="back-button">← Volver</a>
+      <h1>🍅 Pomodoro Timer</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+      
+      <!-- Pomodoro View -->
+      <div class="pomodoro-view">
+        
+        <!-- Pomodoro Card -->
+        <div class="pomodoro-card">
+          
+          <!-- Mode Selector -->
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="work">Trabajo</button>
+            <button class="mode-btn" data-mode="short">Descanso Corto</button>
+            <button class="mode-btn" data-mode="long">Descanso Largo</button>
+          </div>
+
+          <!-- Timer Display -->
+          <div class="timer-display">
+            <div class="timer-circle">
+              <svg class="timer-svg" width="300" height="300">
+                <circle class="timer-bg" cx="150" cy="150" r="140"></circle>
+                <circle class="timer-progress" cx="150" cy="150" r="140"></circle>
+              </svg>
+              <div style="position: absolute; text-align: center;">
+                <div class="timer-time" id="timerDisplay">25:00</div>
+                <div class="timer-label" id="timerLabel">Sesión de Trabajo</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="timer-controls">
+            <button class="btn-control btn-start" id="startTimer">
+              <span>▶</span> Iniciar
+            </button>
+            <button class="btn-control btn-pause" id="pauseTimer" style="display:none;">
+              <span>⏸</span> Pausar
+            </button>
+            <button class="btn-control btn-reset" id="resetTimer">
+              <span>↻</span> Reiniciar
+            </button>
+          </div>
+
+          <!-- Pomodoro Stats -->
+          <div class="pomodoro-stats">
+            <div class="pomo-stat">
+              <div class="pomo-stat-label">Ciclos hoy</div>
+              <div class="pomo-stat-value" id="pomoCycles">0</div>
+            </div>
+            <div class="pomo-stat">
+              <div class="pomo-stat-label">Tiempo total</div>
+              <div class="pomo-stat-value" id="pomoTime">0h 0m</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Settings Card -->
+        <div class="pomodoro-settings-card">
+          <h3>Configuración Rápida</h3>
+          
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoStartBreaks">
+            <span>Iniciar descansos automáticamente</span>
+          </label>
+          
+          <label class="checkbox-label">
+            <input type="checkbox" id="soundEnabled" checked>
+            <span>Habilitar sonidos</span>
+          </label>
+          
+          <label class="checkbox-label">
+            <input type="checkbox" id="notificationsEnabled" checked>
+            <span>Habilitar notificaciones</span>
+          </label>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>StudyFlow © 2025</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/core/storage.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/modules/pomodoro.js"></script>
+
+  <script>
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.PomodoroModule) {
+        PomodoroModule.init();
+      }
+    });
+  </script>
+
+</body>
+</html>

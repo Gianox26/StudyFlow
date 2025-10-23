@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas - StudyFlow</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/modules/stats.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+  
+  <div class="standalone-page">
+    
+    <!-- Header -->
+    <header class="page-header">
+      <a href="../index.html" class="back-button">← Volver</a>
+      <h1>📊 Estadísticas</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+      
+      <!-- Stats View -->
+      <div class="stats-view">
+        
+        <h2>Estadísticas de Productividad</h2>
+
+        <!-- Charts Container -->
+        <div class="charts-container">
+          
+          <!-- Pomodoros Chart -->
+          <div class="chart-card">
+            <h3>Pomodoros por Día</h3>
+            <canvas id="pomodorosChart"></canvas>
+          </div>
+
+          <!-- Tasks Chart -->
+          <div class="chart-card">
+            <h3>Tareas Completadas</h3>
+            <canvas id="tasksChart"></canvas>
+          </div>
+
+          <!-- Courses Chart -->
+          <div class="chart-card full-width">
+            <h3>Tiempo de Estudio por Materia</h3>
+            <canvas id="coursesChart"></canvas>
+          </div>
+
+        </div>
+
+        <!-- Stats Summary -->
+        <div class="stats-summary">
+          <h3>Resumen General</h3>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">Total Pomodoros:</span>
+              <span class="summary-value" id="totalPomodoros">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Horas de Estudio:</span>
+              <span class="summary-value" id="totalHours">0h</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Tareas Completadas:</span>
+              <span class="summary-value" id="totalTasksCompleted">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Racha Máxima:</span>
+              <span class="summary-value" id="maxStreak">0 días</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="export-section">
+          <h3>Exportar Datos</h3>
+          <p>Descarga tus estadísticas y datos para hacer backup</p>
+          <div class="export-buttons">
+            <button class="btn-primary" id="exportBtn">
+              💾 Exportar Datos (JSON)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>StudyFlow © 2025</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/core/storage.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/modules/statistics.js"></script>
+
+  <script>
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.StatsModule) {
+        StatsModule.init();
+      }
+
+      // Export button
+      document.getElementById('exportBtn')?.addEventListener('click', function() {
+        if (window.StatsModule) {
+          StatsModule.exportReport();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

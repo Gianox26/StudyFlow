@@ -1,0 +1,457 @@
+/**
+ * STUDYFLOW - TASKS MODULE STYLES
+ * css/modules/tasks.css
+ */
+
+/* ============================================
+   TASKS VIEW LAYOUT
+   ============================================ */
+.tasks-view {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ============================================
+   TASKS HEADER
+   ============================================ */
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+
+.tasks-filters {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+/* Los estilos de filter-btn ya están en buttons.css */
+
+/* ============================================
+   TASKS CONTAINER
+   ============================================ */
+.tasks-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Los estilos base de task-item ya están en cards.css */
+
+/* Estilos adicionales para tasks */
+.task-item {
+  cursor: pointer;
+  position: relative;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--primary);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.task-item:hover::before {
+  opacity: 1;
+}
+
+.task-item.priority-high::before {
+  background: var(--danger);
+  opacity: 1;
+}
+
+.task-item.priority-medium::before {
+  background: var(--warning);
+  opacity: 1;
+}
+
+.task-item.priority-low::before {
+  background: var(--success);
+  opacity: 1;
+}
+
+/* ============================================
+   TASK DETAIL
+   ============================================ */
+.task-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--border-color);
+}
+
+.task-due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.task-due-date.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.task-due-date.today {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.task-tags {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.task-tag {
+  font-size: var(--text-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+/* ============================================
+   ADD TASK FORM
+   ============================================ */
+.add-task-form {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+  border: 2px dashed var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.add-task-form:hover,
+.add-task-form:focus-within {
+  border-color: var(--primary);
+  border-style: solid;
+}
+
+.add-task-input-group {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.add-task-input-group input {
+  flex: 1;
+}
+
+.task-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.task-form-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+}
+
+/* ============================================
+   TASK SEARCH
+   ============================================ */
+.task-search {
+  position: relative;
+  margin-bottom: var(--spacing-lg);
+}
+
+.task-search input {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) var(--spacing-2xl);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  transition: all var(--transition-fast);
+}
+
+.task-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.task-search::before {
+  content: '🔍';
+  position: absolute;
+  left: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--text-lg);
+}
+
+/* ============================================
+   TASK COUNTER
+   ============================================ */
+.task-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.task-counter-item {
+  text-align: center;
+  flex: 1;
+}
+
+.task-counter-value {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.task-counter-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   BULK ACTIONS
+   ============================================ */
+.bulk-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all var(--transition-base);
+  pointer-events: none;
+}
+
+.bulk-actions.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.bulk-actions-label {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-right: auto;
+}
+
+/* ============================================
+   TASK GROUPS
+   ============================================ */
+.task-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+.task-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.task-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.task-group-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.task-group-count {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+}
+
+.task-group-toggle {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--text-xl);
+  transition: transform var(--transition-fast);
+}
+
+.task-group-toggle.collapsed {
+  transform: rotate(-90deg);
+}
+
+/* ============================================
+   DRAG AND DROP
+   ============================================ */
+.task-item.dragging {
+  opacity: 0.5;
+  cursor: move;
+}
+
+.task-item.drag-over {
+  border-top: 2px solid var(--primary);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.tasks-empty-state {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--text-muted);
+}
+
+.tasks-empty-icon {
+  font-size: 5rem;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.3;
+}
+
+.tasks-empty-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.tasks-empty-description {
+  font-size: var(--text-base);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes taskComplete {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    background: rgba(16, 185, 129, 0.1);
+  }
+}
+
+.task-item.completing {
+  animation: taskComplete 0.5s ease;
+}
+
+@keyframes taskRemove {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.task-item.removing {
+  animation: taskRemove 0.3s ease forwards;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .tasks-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tasks-filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-btn {
+    flex: 1;
+  }
+
+  .add-task-input-group {
+    flex-direction: column;
+  }
+
+  .task-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form-actions {
+    flex-direction: column;
+  }
+
+  .task-form-actions button {
+    width: 100%;
+  }
+
+  .task-counter {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .task-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bulk-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-item {
+    padding: var(--spacing-md);
+  }
+
+  .tasks-container {
+    padding: var(--spacing-md);
+  }
+
+  .task-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

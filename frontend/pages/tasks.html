@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareas - StudyFlow</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/modals.css">
+  <link rel="stylesheet" href="../css/modules/tasks.css">
+</head>
+<body>
+  
+  <div class="standalone-page">
+    
+    <!-- Header -->
+    <header class="page-header">
+      <a href="../index.html" class="back-button">← Volver</a>
+      <h1>📝 Gestión de Tareas</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+      
+      <!-- Tasks View -->
+      <div class="tasks-view">
+        
+        <!-- Header con filtros -->
+        <div class="tasks-header">
+          <div class="tasks-filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="active">Activas</button>
+            <button class="filter-btn" data-filter="completed">Completadas</button>
+          </div>
+          <button class="btn-primary" id="addTaskBtn">
+            <span>➕</span> Nueva Tarea
+          </button>
+        </div>
+
+        <!-- Búsqueda -->
+        <div class="task-search">
+          <input type="text" id="taskSearch" placeholder="Buscar tareas...">
+        </div>
+
+        <!-- Contador de tareas -->
+        <div class="task-counter">
+          <div class="task-counter-item">
+            <div class="task-counter-value" id="totalTasks">0</div>
+            <div class="task-counter-label">Total</div>
+          </div>
+          <div class="task-counter-item">
+            <div class="task-counter-value" id="activeTasks">0</div>
+            <div class="task-counter-label">Activas</div>
+          </div>
+          <div class="task-counter-item">
+            <div class="task-counter-value" id="completedTasks">0</div>
+            <div class="task-counter-label">Completadas</div>
+          </div>
+        </div>
+
+        <!-- Lista de tareas -->
+        <div class="tasks-container">
+          <div id="tasksList" class="tasks-list">
+            <!-- Las tareas se cargan dinámicamente aquí -->
+          </div>
+        </div>
+
+        <!-- Acciones masivas -->
+        <div class="bulk-actions" id="bulkActions">
+          <span class="bulk-actions-label">
+            <span id="selectedCount">0</span> tareas seleccionadas
+          </span>
+          <button class="btn-secondary" id="completeAllBtn">Completar todas</button>
+          <button class="btn-danger" id="deleteSelectedBtn">Eliminar seleccionadas</button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>StudyFlow © 2025 - Productividad Universitaria</p>
+    </footer>
+
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalContainer"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../js/core/storage.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/modules/tasks.js"></script>
+
+  <script>
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+      // Inicializar módulo de tareas
+      if (window.TasksModule) {
+        TasksModule.init();
+      }
+
+      // Actualizar contador
+      updateTaskCounter();
+    });
+
+    // Función para actualizar contador
+    function updateTaskCounter() {
+      if (!window.TasksModule) return;
+
+      const stats = TasksModule.getStats();
+      
+      const totalEl = document.getElementById('totalTasks');
+      const activeEl = document.getElementById('activeTasks');
+      const completedEl = document.getElementById('completedTasks');
+
+      if (totalEl) totalEl.textContent = stats.total;
+      if (activeEl) activeEl.textContent = stats.active;
+      if (completedEl) completedEl.textContent = stats.completed;
+    }
+
+    // Input de nueva tarea rápida
+    document.getElementById('addTaskBtn')?.addEventListener('click', function() {
+      Modal.prompt({
+        title: 'Nueva Tarea',
+        message: 'Escribe el título de la tarea:',
+        placeholder: 'Ej: Estudiar para examen',
+        confirmText: 'Crear',
+        cancelText: 'Cancelar'
+      }).then(title => {
+        if (title && title.trim()) {
+          TasksModule.create({ title: title.trim() });
+          updateTaskCounter();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
